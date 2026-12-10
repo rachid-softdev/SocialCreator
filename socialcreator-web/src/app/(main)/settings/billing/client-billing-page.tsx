@@ -1,9 +1,8 @@
 "use client";
 
-import { formatDate } from "@socialcreator/utils";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import type Stripe from "stripe";
+import { InvoiceHistory } from "@/components/billing/InvoiceHistory";
 import { SubscriptionStatus } from "@/components/billing/subscription-status";
 import { getPlanData, type PlanKey } from "@/lib/plans-data";
 
@@ -13,7 +12,6 @@ interface ClientBillingPageProps {
   renewalDate: Date;
   profileCount: number;
   planData: Record<string, unknown> | null;
-  invoices: Stripe.Invoice[];
 }
 
 export function ClientBillingPage({
@@ -22,7 +20,6 @@ export function ClientBillingPage({
   renewalDate,
   profileCount,
   planData,
-  invoices,
 }: ClientBillingPageProps) {
   const router = useRouter();
   const [isLoadingPortal, setIsLoadingPortal] = useState(false);
@@ -91,72 +88,9 @@ export function ClientBillingPage({
       </div>
 
       {/* Invoice history */}
-      {invoices.length > 0 && (
-        <div className="mt-8">
-          <h3 className="text-title-sm mb-4">Invoice history</h3>
-
-          <div className="rounded-xl border border-hairline overflow-hidden">
-            <table className="w-full">
-              <thead>
-                <tr className="border-b border-hairline bg-surface-strong">
-                  <th className="px-4 py-3 text-left text-caption font-medium text-muted">Date</th>
-                  <th className="px-4 py-3 text-left text-caption font-medium text-muted">
-                    Amount
-                  </th>
-                  <th className="px-4 py-3 text-left text-caption font-medium text-muted">
-                    Status
-                  </th>
-                  <th className="px-4 py-3 text-right text-caption font-medium text-muted">
-                    Invoice
-                  </th>
-                </tr>
-              </thead>
-
-              <tbody>
-                {invoices.map((invoice) => (
-                  <tr
-                    key={invoice.id}
-                    className="border-b border-hairline hover:bg-surface-strong transition-colors"
-                  >
-                    <td className="px-4 py-3 text-body-sm">
-                      {formatDate(new Date(invoice.created * 1000))}
-                    </td>
-                    <td className="px-4 py-3 text-body-sm">
-                      {new Intl.NumberFormat("en-US", {
-                        style: "currency",
-                        currency: invoice.currency?.toUpperCase() || "USD",
-                      }).format((invoice.amount_paid || 0) / 100)}
-                    </td>
-                    <td className="px-4 py-3 text-body-sm">
-                      <span
-                        className={`px-2 py-1 rounded text-caption ${
-                          invoice.status === "paid"
-                            ? "bg-semantic-success/10 text-semantic-success"
-                            : invoice.status === "open"
-                              ? "bg-gradient-peach/30 text-semantic-error"
-                              : "bg-surface-strong text-muted"
-                        }`}
-                      >
-                        {invoice.status}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3 text-right">
-                      <a
-                        href={invoice.hosted_invoice_url || invoice.invoice_pdf || "#"}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-body-sm text-primary hover:underline"
-                      >
-                        Download
-                      </a>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
+      <div className="mt-8">
+        <InvoiceHistory />
+      </div>
 
       {/* Free tier message */}
       {currentPlan === "free" && (

@@ -119,7 +119,7 @@ export function SubscriptionStatus({
           iconPosition="right"
           className="w-full mt-4"
         >
-          Manage Subscription
+          Gérer l&apos;abonnement
         </Button>
       )}
     </div>
