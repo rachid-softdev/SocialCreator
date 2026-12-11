@@ -175,7 +175,7 @@ describe("RegisterForm", () => {
     await user.click(screen.getByTestId("oauth-button"));
 
     expect(mockSignIn).toHaveBeenCalledWith("google", {
-      callbackUrl: "/onboarding/cgu",
+      callbackUrl: "/terms-of-use",
     });
   });
 });

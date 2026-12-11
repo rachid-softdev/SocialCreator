@@ -23,7 +23,7 @@ test.describe("Team Lifecycle - Setup", () => {
     await register.submit();
 
     // After successful registration, redirect to CGU onboarding
-    await expect(page).toHaveURL(/.*\/onboarding\/cgu/, { timeout: 10000 });
+    await expect(page).toHaveURL(/.*\/terms-of-use/, { timeout: 10000 });
   });
 
   test("should create a new team", async ({ page }) => {

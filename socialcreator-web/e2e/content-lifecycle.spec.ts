@@ -29,7 +29,7 @@ test.describe("Content Lifecycle - Setup", () => {
     await register.submit();
 
     // After successful registration, redirect to CGU onboarding
-    await expect(page).toHaveURL(/.*\/onboarding\/cgu/, { timeout: 10000 });
+    await expect(page).toHaveURL(/.*\/terms-of-use/, { timeout: 10000 });
   });
 
   test("should accept CGU terms", async ({ page }) => {
@@ -50,7 +50,7 @@ test.describe("Content Lifecycle - Setup", () => {
     await cgu.submit();
 
     // Should redirect to onboarding profile
-    await expect(page).not.toHaveURL(/.*\/onboarding\/cgu/, { timeout: 10000 });
+    await expect(page).not.toHaveURL(/.*\/terms-of-use/, { timeout: 10000 });
   });
 
   test("should create a brand profile", async ({ page }) => {
@@ -470,7 +470,7 @@ test.describe("Content Lifecycle — Registration Errors (mock API)", () => {
 
 test.describe("Content Lifecycle — CGU Errors (mock API)", () => {
   test("ERROR: shows error when CGU acceptance API fails (mock 500)", async ({ page }) => {
-    await page.route("**/api/onboarding/cgu**", async (route) => {
+    await page.route("**/api/terms-of-use**", async (route) => {
       await route.fulfill({
         status: 500,
         contentType: "application/json",

@@ -178,7 +178,7 @@ test.describe("OAuth Social Sign-In", () => {
       await page.route("**/api/auth/callback/google**", async (route) => {
         await route.fulfill({
           status: 302,
-          headers: { Location: "/onboarding/cgu" },
+          headers: { Location: "/terms-of-use" },
         });
       });
 
@@ -196,7 +196,7 @@ test.describe("OAuth Social Sign-In", () => {
       await page.waitForTimeout(1000);
 
       const currentUrl = new URL(page.url());
-      const isOnboarding = currentUrl.pathname.includes("/onboarding/cgu");
+      const isOnboarding = currentUrl.pathname.includes("/terms-of-use");
       const isDashboard = currentUrl.pathname.startsWith("/dashboard");
       const isLogin = currentUrl.pathname === "/login";
 

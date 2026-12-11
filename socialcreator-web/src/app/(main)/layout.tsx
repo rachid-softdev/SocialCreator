@@ -19,7 +19,7 @@ export default async function MainLayout({ children }: { children: React.ReactNo
   });
 
   if (!user?.cguAccepted) {
-    redirect("/onboarding/cgu");
+    redirect("/terms-of-use");
   }
 
   // Check if user has at least one profile

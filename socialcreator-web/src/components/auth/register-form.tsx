@@ -75,7 +75,7 @@ export function RegisterForm() {
         // If auto-login fails, redirect to login
         router.push("/login");
       } else {
-        router.push("/onboarding/cgu");
+        router.push("/terms-of-use");
       }
     } catch (_err) {
       setError("An error occurred. Please try again.");
@@ -88,7 +88,7 @@ export function RegisterForm() {
     setIsGoogleLoading(true);
     try {
       await signIn("google", {
-        callbackUrl: "/onboarding/cgu",
+        callbackUrl: "/terms-of-use",
       });
     } catch (_err) {
       setError("Failed to sign in with Google");

@@ -68,7 +68,7 @@ export async function requireCguAccepted(
     throw {
       status: 403,
       message: "CGU acceptance required",
-      redirectUrl: "/onboarding/cgu",
+      redirectUrl: "/terms-of-use",
     };
   }
 
@@ -117,7 +117,7 @@ export async function checkCguForPage(): Promise<{
   });
 
   if (!user?.cguAccepted) {
-    return { redirect: "/onboarding/cgu" };
+    return { redirect: "/terms-of-use" };
   }
 
   return { userId: session.user.id };

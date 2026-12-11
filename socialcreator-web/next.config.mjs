@@ -2,6 +2,30 @@ import withBundleAnalyzer from "@next/bundle-analyzer";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    return [
+      { source: "/legal/cgu", destination: "/terms-of-use", permanent: true },
+      { source: "/legal/cgv", destination: "/terms-and-conditions-of-sale", permanent: true },
+      { source: "/legal/confidentialite", destination: "/privacy-policy", permanent: true },
+      { source: "/legal/mentions-legales", destination: "/legal-notice", permanent: true },
+      { source: "/legal/privacy", destination: "/privacy-policy", permanent: true },
+      { source: "/legal/cookies", destination: "/cookie-policy", permanent: true },
+      { source: "/legal/terms-of-sale", destination: "/terms-and-conditions-of-sale", permanent: true },
+      { source: "/legal/terms", destination: "/terms-of-use", permanent: true },
+      { source: "/legal/contact", destination: "/legal-notice", permanent: true },
+      { source: "/terms-of-service", destination: "/terms-of-use", permanent: true },
+      { source: "/terms-of-sale", destination: "/terms-and-conditions-of-sale", permanent: true },
+      { source: "/terms", destination: "/terms-of-use", permanent: true },
+      { source: "/cgu", destination: "/terms-of-use", permanent: true },
+      { source: "/cgv", destination: "/terms-and-conditions-of-sale", permanent: true },
+      { source: "/privacy", destination: "/privacy-policy", permanent: true },
+      { source: "/confidentialite", destination: "/privacy-policy", permanent: true },
+      { source: "/politique-de-confidentialite", destination: "/privacy-policy", permanent: true },
+      { source: "/cookies", destination: "/cookie-policy", permanent: true },
+      { source: "/mentions-legales", destination: "/legal-notice", permanent: true },
+      { source: "/legal", destination: "/legal-notice", permanent: true },
+    ];
+  },
   experimental: {
     instrumentationHook: true,
   },

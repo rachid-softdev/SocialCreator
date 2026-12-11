@@ -156,7 +156,7 @@ test.describe("Authentication", () => {
       await register.submit();
 
       // After successful registration, redirect to CGU onboarding
-      await expect(page).toHaveURL(/.*\/onboarding\/cgu/, { timeout: 10000 });
+      await expect(page).toHaveURL(/.*\/terms-of-use/, { timeout: 10000 });
     });
 
     test("should have name field visible on register form", async ({ page }) => {
@@ -231,7 +231,7 @@ test.describe("Authentication", () => {
 
   test.describe("CGU Page", () => {
     test("should load CGU page for onboarding", async ({ page }) => {
-      await page.goto("/onboarding/cgu");
+      await page.goto("/terms-of-use");
       await expect(page.locator("body")).toBeVisible({ timeout: 10000 });
     });
   });
@@ -427,7 +427,7 @@ test.describe("Rate Limiting", () => {
 
 test.describe("CGU Re-acceptance", () => {
   test("should show CGU page if terms updated", async ({ page }) => {
-    await page.goto("/onboarding/cgu");
+    await page.goto("/terms-of-use");
 
     const currentUrl = new URL(page.url());
     if (currentUrl.pathname === "/login") {
@@ -453,8 +453,8 @@ test.describe("CGU Re-acceptance", () => {
       await page.waitForLoadState("networkidle");
 
       const path = new URL(page.url()).pathname;
-      // If CGU acceptance is required, user may be on /onboarding/cgu
-      const onCgu = path.includes("/onboarding/cgu");
+      // If CGU acceptance is required, user may be on /terms-of-use
+      const onCgu = path.includes("/terms-of-use");
       expect(path === "/dashboard" || onCgu).toBe(true);
     }
   });

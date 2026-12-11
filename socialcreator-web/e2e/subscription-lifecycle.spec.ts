@@ -23,7 +23,7 @@ test.describe("Subscription Lifecycle - Free Tier", () => {
     await register.submit();
 
     // After successful registration, redirect to CGU onboarding
-    await expect(page).toHaveURL(/.*\/onboarding\/cgu/, { timeout: 10000 });
+    await expect(page).toHaveURL(/.*\/terms-of-use/, { timeout: 10000 });
   });
 
   test("should check current plan is Free", async ({ page }) => {

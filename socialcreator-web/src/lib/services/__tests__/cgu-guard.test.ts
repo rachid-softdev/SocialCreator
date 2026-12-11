@@ -105,7 +105,7 @@ describe("CGU guard", () => {
       ).rejects.toMatchObject({
         status: 403,
         message: "CGU acceptance required",
-        redirectUrl: "/onboarding/cgu",
+        redirectUrl: "/terms-of-use",
       });
 
       expect(logger.warn).toHaveBeenCalledWith(
@@ -224,7 +224,7 @@ describe("CGU guard", () => {
       const { checkCguForPage } = await import("@/lib/services/cgu-guard");
       const result = await checkCguForPage();
 
-      expect(result).toEqual({ redirect: "/onboarding/cgu" });
+      expect(result).toEqual({ redirect: "/terms-of-use" });
     });
 
     it("should return redirect to CGU when user record not found", async () => {
@@ -234,7 +234,7 @@ describe("CGU guard", () => {
       const { checkCguForPage } = await import("@/lib/services/cgu-guard");
       const result = await checkCguForPage();
 
-      expect(result).toEqual({ redirect: "/onboarding/cgu" });
+      expect(result).toEqual({ redirect: "/terms-of-use" });
     });
   });
 
@@ -262,7 +262,7 @@ describe("CGU guard", () => {
     it("should return false for non-CGU-required routes", async () => {
       const { requiresCgu } = await import("@/lib/services/cgu-guard");
       expect(requiresCgu("/login")).toBe(false);
-      expect(requiresCgu("/onboarding/cgu")).toBe(false);
+      expect(requiresCgu("/terms-of-use")).toBe(false);
       expect(requiresCgu("/api/public")).toBe(false);
     });
 

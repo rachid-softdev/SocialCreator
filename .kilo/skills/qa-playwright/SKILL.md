@@ -62,7 +62,7 @@ playwright-cli --raw eval "JSON.stringify([
 
 ### Étape 3 : Patterns communs à vérifier manuellement
 Tester ces routes si elles ne sont pas déjà dans la liste :
-- Institutionnel : `/about` `/contact` `/faq` `/pricing` `/legal` `/privacy`
+- Institutionnel : `/about` `/contact` `/faq` `/pricing` `/legal-notice` `/privacy-policy`
 - Auth : `/login` `/register` `/forgot-password`
 - App : `/dashboard` `/settings` `/profile` `/account`
 - Contenu : `/blog` `/blog/[premier-article]` `/[premier-produit-ou-item]`
@@ -485,7 +485,7 @@ playwright-cli --raw eval "JSON.stringify([
 
 ### Étape 3 : Patterns communs à vérifier manuellement
 Tester ces routes si elles ne sont pas déjà dans la liste :
-- Institutionnel : `/about` `/contact` `/faq` `/pricing` `/legal` `/privacy`
+- Institutionnel : `/about` `/contact` `/faq` `/pricing` `/legal-notice` `/privacy-policy`
 - Auth : `/login` `/register` `/forgot-password`
 - App : `/dashboard` `/settings` `/profile` `/account`
 - Contenu : `/blog` `/blog/[premier-article]` `/[premier-produit-ou-item]`

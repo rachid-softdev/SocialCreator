@@ -37,7 +37,7 @@ export function LoginForm() {
       const data = await response.json();
 
       if (data.cguAccepted === false) {
-        router.push("/onboarding/cgu");
+        router.push("/terms-of-use");
       } else {
         router.push(callbackUrl);
       }

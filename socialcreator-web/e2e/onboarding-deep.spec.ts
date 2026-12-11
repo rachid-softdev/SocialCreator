@@ -173,7 +173,7 @@ test.describe("Onboarding Deep", () => {
   // ====================================================================
   test.describe("Welcome Step", () => {
     test("should display welcome message, heading, and branding elements", async ({ page }) => {
-      await page.goto("/onboarding/cgu");
+      await page.goto("/terms-of-use");
       if (await skipIfRedirected(page)) return;
 
       // Core heading
@@ -249,7 +249,7 @@ test.describe("Onboarding Deep", () => {
       page,
     }) => {
       // Step 1: CGU
-      await page.goto("/onboarding/cgu");
+      await page.goto("/terms-of-use");
       if (await skipIfRedirected(page)) return;
 
       await expect(page.getByRole("heading", { name: /accept terms/i })).toBeVisible({
@@ -280,7 +280,7 @@ test.describe("Onboarding Deep", () => {
     });
 
     test("should navigate back from profile step to CGU step", async ({ page }) => {
-      await page.goto("/onboarding/cgu");
+      await page.goto("/terms-of-use");
       if (await skipIfRedirected(page)) return;
 
       await expect(page.getByRole("heading", { name: /accept terms/i })).toBeVisible({
@@ -306,7 +306,7 @@ test.describe("Onboarding Deep", () => {
       test.fail(!target, "No back button/link found on profile step");
       if (target) {
         await target.click();
-        await expect(page).toHaveURL(/.*\/onboarding\/cgu/, { timeout: 10000 });
+        await expect(page).toHaveURL(/.*\/terms-of-use/, { timeout: 10000 });
       }
     });
   });
@@ -316,7 +316,7 @@ test.describe("Onboarding Deep", () => {
   // ====================================================================
   test.describe("Skip Onboarding", () => {
     test("should skip onboarding and redirect to dashboard", async ({ page }) => {
-      await page.goto("/onboarding/cgu");
+      await page.goto("/terms-of-use");
       if (await skipIfRedirected(page)) return;
 
       // Look for a skip / dashboard / later link or button
@@ -344,7 +344,7 @@ test.describe("Onboarding Deep", () => {
     test("should complete all steps and redirect to dashboard", async ({ page }) => {
       const ts = Date.now();
 
-      await page.goto("/onboarding/cgu");
+      await page.goto("/terms-of-use");
       if (await skipIfRedirected(page)) return;
 
       // CGU
@@ -380,7 +380,7 @@ test.describe("Onboarding Deep", () => {
   // ====================================================================
   test.describe("Form Validation", () => {
     test("should show validation error when CGU terms are not accepted", async ({ page }) => {
-      await page.goto("/onboarding/cgu");
+      await page.goto("/terms-of-use");
       if (await skipIfRedirected(page)) return;
 
       // Submit without checking the checkbox
@@ -503,7 +503,7 @@ test.describe("Onboarding Deep", () => {
     test("should preserve profile name when navigating back then forward", async ({ page }) => {
       const profileName = `StatePreserved-${Date.now()}`;
 
-      await page.goto("/onboarding/cgu");
+      await page.goto("/terms-of-use");
       if (await skipIfRedirected(page)) return;
 
       // CGU → Profile
@@ -529,7 +529,7 @@ test.describe("Onboarding Deep", () => {
 
       if (backTarget) {
         await backTarget.click();
-        await expect(page).toHaveURL(/.*\/onboarding\/cgu/, { timeout: 10000 });
+        await expect(page).toHaveURL(/.*\/terms-of-use/, { timeout: 10000 });
       }
 
       // Go forward again to profile (re-accept CGU)
@@ -554,7 +554,7 @@ test.describe("Onboarding Deep", () => {
       // Override CGU API with error
       await mockCguApiError(page);
 
-      await page.goto("/onboarding/cgu");
+      await page.goto("/terms-of-use");
       if (await skipIfRedirected(page)) return;
 
       await expect(page.getByRole("heading", { name: /accept terms/i })).toBeVisible({
@@ -568,12 +568,12 @@ test.describe("Onboarding Deep", () => {
       await expect(page.locator(ERROR_ALERT)).toBeVisible({ timeout: 5000 });
 
       // Should still be on CGU page (retry possible)
-      await expect(page).toHaveURL(/.*\/onboarding\/cgu/, { timeout: 5000 });
+      await expect(page).toHaveURL(/.*\/terms-of-use/, { timeout: 5000 });
     });
 
     test("should show error and allow retry when profile API fails with 500", async ({ page }) => {
       // Set up CGU first with standard API, then override profile
-      await page.goto("/onboarding/cgu");
+      await page.goto("/terms-of-use");
       if (await skipIfRedirected(page)) return;
 
       await page.locator("#accept-terms").check();
@@ -598,7 +598,7 @@ test.describe("Onboarding Deep", () => {
     });
 
     test("should show error and allow retry when agent API fails with 500", async ({ page }) => {
-      await page.goto("/onboarding/cgu");
+      await page.goto("/terms-of-use");
       if (await skipIfRedirected(page)) return;
 
       // CGU
@@ -637,7 +637,7 @@ test.describe("Onboarding Deep", () => {
   // ====================================================================
   test.describe("Progress Indicator", () => {
     test("should update progress indicator as user navigates through steps", async ({ page }) => {
-      await page.goto("/onboarding/cgu");
+      await page.goto("/terms-of-use");
       if (await skipIfRedirected(page)) return;
 
       // Locate the progress bar / stepper element
@@ -685,7 +685,7 @@ test.describe("Onboarding Deep", () => {
       page,
     }) => {
       // First, complete the full flow
-      await page.goto("/onboarding/cgu");
+      await page.goto("/terms-of-use");
       if (await skipIfRedirected(page)) return;
 
       await page.locator("#accept-terms").check();
@@ -727,7 +727,7 @@ test.describe("Onboarding Deep", () => {
       // Remove the session mock so the user is not authenticated
       await page.unroute("**/api/auth/session");
 
-      await page.goto("/onboarding/cgu");
+      await page.goto("/terms-of-use");
       await page.waitForLoadState("networkidle", { timeout: 10000 });
 
       await skipIfRedirected(page);

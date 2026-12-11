@@ -21,7 +21,7 @@ export class CGUPage extends BasePage {
   }
 
   override async goto() {
-    await super.goto("/onboarding/cgu");
+    await super.goto("/terms-of-use");
   }
 
   async acceptTerms() {

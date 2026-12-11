@@ -216,7 +216,7 @@ test.describe("Protected Routes", () => {
       const finalPath = new URL(page.url()).pathname;
       // After registration, user may need to accept CGU first
       const onSettings = finalPath === "/settings";
-      const onCgu = finalPath.includes("/onboarding/cgu");
+      const onCgu = finalPath.includes("/terms-of-use");
       expect(onSettings || onCgu).toBe(true);
     }
   });
@@ -394,7 +394,7 @@ test.describe("Protected Routes", () => {
       const isNotLogin = finalPath !== "/login";
       const onPricing = finalPath.startsWith("/pricing");
       const onDashboard = finalPath === "/dashboard";
-      const onCgu = finalPath.includes("/onboarding/cgu");
+      const onCgu = finalPath.includes("/terms-of-use");
       const onOnboarding = finalPath.includes("/onboarding/");
       // Authenticated user can access /pricing (it's under (main) but accessible)
       expect(isNotLogin).toBe(true);

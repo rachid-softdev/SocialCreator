@@ -26,8 +26,8 @@ test.describe("Onboarding Flow", () => {
       await register.fillConfirmPassword(testPassword);
       await register.submit();
 
-      // After successful registration, user is redirected to /onboarding/cgu
-      await expect(page).toHaveURL(/.*\/onboarding\/cgu/, { timeout: 10000 });
+      // After successful registration, user is redirected to /terms-of-use
+      await expect(page).toHaveURL(/.*\/terms-of-use/, { timeout: 10000 });
     });
 
     test("should redirect to onboarding after registration", async ({ page }) => {
@@ -41,7 +41,7 @@ test.describe("Onboarding Flow", () => {
       await register.submit();
 
       // Assert redirect to CGU onboarding
-      await expect(page).toHaveURL(/.*\/onboarding\/cgu/, { timeout: 10000 });
+      await expect(page).toHaveURL(/.*\/terms-of-use/, { timeout: 10000 });
       const cgu = new CGUPage(page);
       await expect(cgu.heading).toBeVisible({ timeout: 5000 });
     });
@@ -65,7 +65,7 @@ test.describe("Onboarding Flow", () => {
       await cgu.submit();
 
       // Should redirect to onboarding profile or dashboard
-      await expect(page).not.toHaveURL(/.*\/onboarding\/cgu/, { timeout: 10000 });
+      await expect(page).not.toHaveURL(/.*\/terms-of-use/, { timeout: 10000 });
     });
   });
 
@@ -429,12 +429,12 @@ test.describe("Onboarding \u2014 Error Handling", () => {
     await agent.fillAgentName(`Skip CGU Agent ${ts}`);
     await agent.submit();
 
-    // Now fully onboarded — navigate back to /onboarding/cgu
+    // Now fully onboarded — navigate back to /terms-of-use
     await expect(page).toHaveURL(/.*\/dashboard/, { timeout: 10000 });
-    await page.goto("/onboarding/cgu");
+    await page.goto("/terms-of-use");
 
     // Should redirect past CGU (already accepted)
-    await expect(page).not.toHaveURL(/.*\/onboarding\/cgu/, { timeout: 10000 });
+    await expect(page).not.toHaveURL(/.*\/terms-of-use/, { timeout: 10000 });
   });
 });
 
@@ -454,13 +454,13 @@ test.describe("Onboarding \u2014 Guard Hierarchy", () => {
     await register.submit();
 
     // Confirm we're on the CGU page
-    await expect(page).toHaveURL(/.*\/onboarding\/cgu/, { timeout: 10000 });
+    await expect(page).toHaveURL(/.*\/terms-of-use/, { timeout: 10000 });
 
     // Try to navigate to profile creation page (bypassing CGU)
     await page.goto("/onboarding/profile");
 
     // Should redirect back to CGU
-    await expect(page).toHaveURL(/.*\/onboarding\/cgu/, { timeout: 10000 });
+    await expect(page).toHaveURL(/.*\/terms-of-use/, { timeout: 10000 });
   });
 
   test("should redirect to profile creation when CGU accepted but no profile", async ({ page }) => {
@@ -643,7 +643,7 @@ test.describe("Onboarding — Advanced Scenarios", () => {
       const target = (await backBtn.isVisible()) ? backBtn : backLink;
       await target.click();
       // Should go back to CGU page
-      await expect(page).toHaveURL(/.*\/onboarding\/cgu/, { timeout: 10000 });
+      await expect(page).toHaveURL(/.*\/terms-of-use/, { timeout: 10000 });
     }
   });
 
@@ -720,7 +720,7 @@ test.describe("Onboarding — CGU Error Handling", () => {
     await expect(errorAlert).toBeVisible({ timeout: 5000 });
 
     // Should still be on CGU page (can retry)
-    const stillOnCGU = new URL(page.url()).pathname.includes("/onboarding/cgu");
+    const stillOnCGU = new URL(page.url()).pathname.includes("/terms-of-use");
     expect(stillOnCGU).toBe(true);
   });
 });
