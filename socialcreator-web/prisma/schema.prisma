@@ -37,6 +37,7 @@ model User {
   invitationsSent          Invitation[]       @relation("InvitedBy")
   notifications            Notification[]
   reviewedContent          GeneratedContent[] @relation("ContentReviewer")
+  invoices                 Invoice[]
   createdAt                DateTime           @default(now())
   updatedAt                DateTime           @updatedAt
   role                     Role               @default(USER)
@@ -583,4 +584,28 @@ model Experiment {
   isActive    Boolean  @default(true)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+}
+
+// Customer-facing invoice history. User-scoped: billing is attached to the
+// Stripe customer stored on the user (see User.stripeCustomerId).
+model Invoice {
+  id               String    @id @default(cuid())
+  userId           String
+  stripeInvoiceId  String    @unique
+  invoiceNumber    String    @unique
+  amount           Int
+  currency         String    @default("USD")
+  status           String    @default("paid")
+  description      String?
+  hostedInvoiceUrl String?
+  invoicePdfUrl    String?
+  receiptUrl       String?
+  paidAt           DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([createdAt])
 }

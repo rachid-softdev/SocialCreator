@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { getInvoices, getPlanData, type PlanKey } from "@/lib/stripe";
+import { getPlanData, type PlanKey } from "@/lib/stripe";
 import { ClientBillingPage } from "./client-billing-page";
 
 export default async function BillingSettingsPage() {
@@ -33,9 +33,6 @@ export default async function BillingSettingsPage() {
 
   const planData = getPlanData(currentPlan);
 
-  // Get invoices if customer
-  const invoices = user?.stripeCustomerId ? await getInvoices(user.stripeCustomerId) : [];
-
   // Count profiles
   const profileCount = await prisma.profile.count({
     where: { userId: session.user.id },
@@ -52,7 +49,6 @@ export default async function BillingSettingsPage() {
       renewalDate={renewalDate}
       profileCount={profileCount}
       planData={planData}
-      invoices={invoices}
     />
   );
 }
