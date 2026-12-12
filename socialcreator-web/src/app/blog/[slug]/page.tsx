@@ -202,28 +202,37 @@ export default async function BlogPostPage({ params }: Props) {
 
       {/* Footer */}
       <footer className="bg-surface-card border-t border-hairline py-8">
-        <div className="max-w-content mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-full bg-primary flex items-center justify-center">
-              <span className="text-on-primary font-display text-caption">S</span>
+        <div className="max-w-content mx-auto px-6">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-2">
+              <div className="w-6 h-6 rounded-full bg-primary flex items-center justify-center">
+                <span className="text-on-primary font-display text-caption">S</span>
+              </div>
+              <span className="text-caption text-muted">
+                © 2025 SocialCreator. Tous droits réservés.
+              </span>
             </div>
-            <span className="text-caption text-muted">
-              © 2025 SocialCreator. Tous droits réservés.
-            </span>
+            <nav className="flex items-center gap-6">
+              <Link href="/" className="text-caption text-muted hover:text-ink transition-colors">
+                Accueil
+              </Link>
+              <Link href="/blog" className="text-caption text-body-strong">
+                Blog
+              </Link>
+              <Link
+                href="/login"
+                className="text-caption text-muted hover:text-ink transition-colors"
+              >
+                Connexion
+              </Link>
+            </nav>
           </div>
-          <nav className="flex items-center gap-6">
-            <Link href="/" className="text-caption text-muted hover:text-ink transition-colors">
-              Accueil
-            </Link>
-            <Link href="/blog" className="text-caption text-body-strong">
-              Blog
-            </Link>
-            <Link
-              href="/login"
-              className="text-caption text-muted hover:text-ink transition-colors"
-            >
-              Connexion
-            </Link>
+          <nav className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 border-t border-hairline pt-4 text-caption text-muted">
+            <Link href="/terms-of-use" className="hover:text-ink">Conditions</Link>
+            <Link href="/terms-and-conditions-of-sale" className="hover:text-ink">CGV</Link>
+            <Link href="/privacy-policy" className="hover:text-ink">Confidentialité</Link>
+            <Link href="/cookie-policy" className="hover:text-ink">Cookies</Link>
+            <Link href="/legal-notice" className="hover:text-ink">Mentions légales</Link>
           </nav>
         </div>
       </footer>

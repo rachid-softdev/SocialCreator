@@ -80,6 +80,19 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <footer className="border-t border-hairline bg-surface-card px-xxl py-xl">
+        <div className="mx-auto flex max-w-content flex-col items-center justify-between gap-4 text-caption text-muted md:flex-row">
+          <p>© {new Date().getFullYear()} SocialCreator. Tous droits réservés.</p>
+          <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <Link href="/terms-of-use" className="hover:text-ink">Conditions d&apos;utilisation</Link>
+            <Link href="/terms-and-conditions-of-sale" className="hover:text-ink">CGV</Link>
+            <Link href="/privacy-policy" className="hover:text-ink">Confidentialité</Link>
+            <Link href="/cookie-policy" className="hover:text-ink">Cookies</Link>
+            <Link href="/legal-notice" className="hover:text-ink">Mentions légales</Link>
+          </nav>
+        </div>
+      </footer>
     </main>
   );
 }
