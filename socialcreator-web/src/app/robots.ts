@@ -1,8 +1,8 @@
 import type { MetadataRoute } from 'next';
 
 const BASE_URL =
-  process.env.NEXT_PUBLIC_APP_URL ??
-  process.env.NEXT_PUBLIC_BASE_URL ??
+  process.env["NEXT_PUBLIC_APP_URL"] ??
+  process.env["NEXT_PUBLIC_BASE_URL"] ??
   "https://socialcreator.app";
 
 export default function robots(): MetadataRoute.Robots {
